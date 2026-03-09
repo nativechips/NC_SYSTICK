@@ -9,7 +9,7 @@ ip_core:
   name: nc_systick
   description: System Tick Timer with 32-bit down-counter, 16-bit prescaler,
     configurable auto-reload, one-shot mode, and interrupt generation
-  version: '1.0'
+  version: 1.0.0
   vendor: nativechips.ai
   author: Mohamed Shalan (shalan@nativechips.ai)
   license: Apache License 2.0
