@@ -1,0 +1,155 @@
+# Copyright (c) 2025 nativechips.ai
+# Author: Mohamed Shalan (shalan@nativechips.ai)
+# License: Apache License 2.0
+#
+# nc_systick Register Map
+
+schema_version: 1.0
+
+registers:
+  # Control Register (0x000)
+  - name: CTRL
+    offset: 0x000
+    access: rw
+    reset: 0x00000000
+    width: 32
+    description: Control register
+    fields:
+      - name: EN
+        bit_range: [0:0]
+        access: rw
+        reset: 0
+        description: Timer enable
+      - name: IRQ_EN
+        bit_range: [1:1]
+        access: rw
+        reset: 0
+        description: Interrupt enable
+      - name: ONESHOT
+        bit_range: [2:2]
+        access: rw
+        reset: 0
+        description: One-shot mode enable
+      - name: RESERVED
+        bit_range: [31:3]
+        access: reserved
+        description: Reserved bits
+
+  # Prescaler Register (0x004)
+  - name: PRESCALE
+    offset: 0x004
+    access: rw
+    reset: 0x00000000
+    width: 32
+    description: Prescaler value (16-bit)
+    fields:
+      - name: PRESCALE
+        bit_range: [15:0]
+        access: rw
+        reset: 0
+        description: Prescaler divisor value (0-65535)
+      - name: RESERVED
+        bit_range: [31:16]
+        access: reserved
+        description: Reserved bits
+
+  # Reload Register (0x008)
+  - name: RELOAD
+    offset: 0x008
+    access: rw
+    reset: 0x00000000
+    width: 32
+    description: Auto-reload value
+    fields:
+      - name: RELOAD
+        bit_range: [31:0]
+        access: rw
+        reset: 0
+        description: Counter reload value (32-bit)
+
+  # Count Register (0x00C)
+  - name: COUNT
+    offset: 0x00C
+    access: rw
+    reset: 0x00000000
+    width: 32
+    description: Current counter value
+    fields:
+      - name: COUNT
+        bit_range: [31:0]
+        access: rw
+        reset: 0
+        description: Current counter value (read/write)
+
+  # Raw Interrupt Status (0x010)
+  - name: RIS
+    offset: 0x010
+    access: ro
+    reset: 0x00000000
+    width: 32
+    description: Raw interrupt status
+    fields:
+      - name: IRQ
+        bit_range: [0:0]
+        access: ro
+        reset: 0
+        description: Interrupt flag (set when count=0)
+      - name: RESERVED
+        bit_range: [31:1]
+        access: reserved
+        description: Reserved bits
+
+  # Interrupt Clear Register (0x014)
+  - name: ICR
+    offset: 0x014
+    access: wo
+    reset: 0x00000000
+    width: 32
+    description: Interrupt clear register (write-1-to-clear)
+    fields:
+      - name: CLEAR
+        bit_range: [0:0]
+        access: w1c
+        reset: 0
+        description: Write 1 to clear interrupt
+      - name: RESERVED
+        bit_range: [31:1]
+        access: reserved
+        description: Reserved bits
+
+  # ID Register (0xFFC)
+  - name: ID
+    offset: 0xFFC
+    access: ro
+    reset: 0x53595354  # ASCII "SYST"
+    width: 32
+    description: Peripheral ID register
+    fields:
+      - name: ID
+        bit_range: [31:0]
+        access: ro
+        reset: 1409286428
+        description: ASCII "SYST" identifier
+
+  # Feature Register (0xFF8)
+  - name: FEATURE
+    offset: 0xFF8
+    access: ro
+    reset: 0x00000000
+    width: 32
+    description: Feature register (to be defined)
+    fields:
+      - name: COUNTER_WIDTH
+        bit_range: [7:0]
+        access: ro
+        reset: 32
+        description: Counter width in bits (32)
+      - name: PRESCALER_WIDTH
+        bit_range: [15:8]
+        access: ro
+        reset: 16
+        description: Prescaler width in bits (16)
+      - name: RESERVED
+        bit_range: [31:16]
+        access: reserved
+        description: Reserved bits

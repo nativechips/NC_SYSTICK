@@ -1,0 +1,139 @@
+# Copyright (c) 2025 nativechips.ai
+# Author: Mohamed Shalan (shalan@nativechips.ai)
+# License: Apache License 2.0
+#
+# nc_systick - System Tick Timer IP Metadata
+
+register_map_file: ./nc_systick.reg.yaml
+ip_core:
+  name: nc_systick
+  description: System Tick Timer with 32-bit down-counter, 16-bit prescaler,
+    configurable auto-reload, one-shot mode, and interrupt generation
+  version: '1.0'
+  vendor: nativechips.ai
+  author: Mohamed Shalan (shalan@nativechips.ai)
+  license: Apache License 2.0
+  family: Timers
+  status: Production Ready
+  register_map:
+    name: NC_SYSTICK
+    vendor_id: 0
+    ip_id: 64
+    version: 16
+    address_width: 12
+    data_width: 32
+  interfaces:
+  - AMBA APB3
+  target_applications:
+  - RTOS system tick
+  - Periodic task scheduling
+  - Watchdog timeout monitoring
+  - Delay/timeout generation
+interfaces:
+- name: APB3
+  type: slave
+  protocol: AMBA APB3
+  description: APB3 slave register interface
+  signals:
+  - name: PCLK
+    direction: input
+    width: 1
+    description: APB Clock
+  - name: PRESETn
+    direction: input
+    width: 1
+    description: APB Reset (active low)
+  - name: PADDR
+    direction: input
+    width: 12
+    description: APB Address
+  - name: PSEL
+    direction: input
+    width: 1
+    description: APB Select
+  - name: PENABLE
+    direction: input
+    width: 1
+    description: APB Enable
+  - name: PWRITE
+    direction: input
+    width: 1
+    description: APB Write/Read
+  - name: PWDATA
+    direction: input
+    width: 32
+    description: APB Write Data
+  - name: PRDATA
+    direction: output
+    width: 32
+    description: APB Read Data
+  - name: PREADY
+    direction: output
+    width: 1
+    description: APB Ready (tied high)
+  - name: PSLVERR
+    direction: output
+    width: 1
+    description: APB Error (tied low)
+- name: INTERRUPT
+  type: interrupt
+  protocol: IRQ
+  description: Interrupt request output
+  signals:
+  - name: irq_o
+    direction: output
+    width: 1
+    description: Interrupt request (level-sensitive, active-high)
+features:
+- 32-bit down-counter with auto-reload
+- 16-bit programmable prescaler (PCLK / (PRESCALE + 1) ticks)
+- Configurable reload value
+- Interrupt generation on counter underflow
+- One-shot or periodic mode
+- Level-sensitive interrupt output
+- APB3 slave interface for configuration
+- Standard 4-register interrupt model (RIS, ICR)
+specifications:
+  counter_width: 32
+  prescaler_width: 16
+  max_frequency_mhz: 100
+  bus_interface: APB3
+  address_width: 12
+  data_width: 32
+modes:
+  operation_modes:
+  - name: periodic
+    value: 0
+    description: Continuous operation with auto-reload
+  - name: one_shot
+    value: 1
+    description: Single countdown then stops
+verification:
+  tests_total: 12
+  tests_passed: 12
+  checkpoints_total: 34
+  checkpoints_passed: 34
+  rtl_pass_rate: 100%
+  gate_level_pass_rate: 100%
+  tests_source: tb/verification.md
+  date_verified: 2026-03-05
+development_status:
+  rtl_ready: true
+  verified: true
+  gate_level_verified: true
+  documented: true
+  synthesis_ready: true
+  ppa_ready: true
+  FPGA_validated: false
+  ASIC_validated: false
+ppa_characterization:
+  tool: yosys
+  cells_total: 834
+  cells_and: 107
+  cells_dffe: 82
+  cells_dff: 18
+  cells_mux: 360
+  cells_not: 51
+  cells_xor: 154
+  wire_bits: 961
+  date_synthesized: 2026-03-05

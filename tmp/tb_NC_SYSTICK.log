@@ -1,0 +1,43 @@
+==============================================
+  NC_SYSTICK Testbench
+==============================================
+
+[PASS] test_id_feature
+[PASS] test_reset_defaults
+[INFO] Counter successfully decrements
+[PASS] test_counter_down
+[INFO] Prescaler working correctly
+[PASS] test_prescaler
+[INFO] Counter reload behavior observed
+[PASS] test_reload
+[INFO] Oneshot mode: timer stopped after underflow
+[PASS] test_oneshot
+[INFO] Interrupt fired correctly at count=0
+[PASS] test_interrupt
+[INFO] IRQ cleared successfully via ICR
+[PASS] test_irq_clear
+[INFO] Periodic: detected reload #1
+[INFO] Periodic: detected reload #2
+[INFO] Periodic: detected reload #3
+[INFO] Periodic mode: continuous operation verified
+[PASS] test_periodic
+[INFO] Counter stopped correctly when EN=0
+[PASS] test_stop
+[INFO] Counter width: 32-bit range verified (first=0xfffffffa second=0xfffffff2)
+[PASS] test_counter_width
+[INFO] Simult_features: IRQ fired at underflow
+[INFO] Simult_features: Counter progressed after reload
+[INFO] Simult_features: Second IRQ fired after reload
+[INFO] Simult_features: Interrupt + reload interaction verified
+[PASS] test_simult_features
+
+==============================================
+  TEST SUMMARY
+==============================================
+  Total tests:  12
+  Passed:       12
+  Failed:       0
+==============================================
+[PASS] NC_SYSTICK testbench completed with no errors
+[PASS] NC_SYSTICK overall
+verify/utb/tb_NC_SYSTICK.sv:875: $finish called at 7185000 (1ps)

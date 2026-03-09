@@ -1,0 +1,32 @@
+# Copyright (c) 2025 nativechips.ai
+# Author: Mohamed Shalan (shalan@nativechips.ai)
+# License: Apache License 2.0
+#
+# nc_systick Synthesis Script
+
+# Read design
+read_verilog ../rtl/nc_systick.v
+
+# Hierarchy check
+hierarchy -check -top nc_systick
+
+# High-level synthesis
+proc
+
+# Optimize
+opt
+
+# Technology mapping (generic)
+techmap
+
+# Optimize again
+opt
+
+# Clean up
+opt_clean -purge
+
+# Report statistics
+stat
+
+# Write netlist
+write_verilog nc_systick_synth.v
